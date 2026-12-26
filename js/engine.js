@@ -2524,9 +2524,7 @@ function drawBracket(canvas, scale){
         }
         c.globalAlpha = 1;
 
-        if(win){ c.textAlign='right'; c.fillStyle='#7de08a';
-                 c.font='700 11px -apple-system,sans-serif';
-                 c.fillText('▶', x+COL_W-10, ry); c.textAlign='left'; }
+        if(win){ const X=x+COL_W-19, Y=ry; c.fillStyle='#7de08a'; c.beginPath(); c.moveTo(X,Y-5); c.lineTo(X+9,Y); c.lineTo(X,Y+5); c.closePath(); c.fill(); }      // 画出来的三角：打字符的话手机会显示成 emoji
       });
     }
 

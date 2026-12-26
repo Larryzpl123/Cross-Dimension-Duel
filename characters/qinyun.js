@@ -1,16 +1,16 @@
 // characters/qinyun.js  秦云《飞剑问道》：元神不是人形也不是球，就是一把剑。拿剑尖去戳人，相对速度越快戳得越深
 registerSkill('soulSword', {
-  ai:'chase', state:()=>({g:0, idle:0, face:null, hit:null}),
+  ai:'chase', state:()=>({g:0, face:null, hit:null}),
   badges:(s,L,T)=>[L('越撞越疼','Hurts by closing speed'), L('一直在成长','Always growing')],
   // 两边正在靠近时碰上：closing 是双方沿连线方向的相对速度，对面冲得越快，自己扎得越深
   stab(f, e, closing, s, sure){
     const k=f.sk, c=Math.max(0,closing)/100, amt=s.power*c*Math.sqrt(c)*f.dmgMult;           // 相对速度翻倍，伤害将近三倍
     if(sure) hurt(e, amt*(f.c.atkMul||1)*(f.ud||f.tb||1)); else if(!damage(e, amt*(f.c.atkMul||1), e.cd, 'stab_'+fighters.indexOf(f), s.gap, f)) return;
-    k.idle=0; k.hit={x:e.x, y:e.y, a:Math.atan2(e.y-f.y,e.x-f.x), t:0.24, p:Math.min(1,closing/900)}; },
+    k.hit={x:e.x, y:e.y, a:Math.atan2(e.y-f.y,e.x-f.x), t:0.24, p:Math.min(1,closing/900)}; },
   onClash(f, e, closing, s){ if(f.stunT<=0 && f.silT<=0) SKILLS.soulSword.stab(f, e, closing, s); },
-  // 成长放在 tickAlways：被定住、被封印的时候也在长。4 秒没戳到人就先停，免得光跑不打白攒
+  // 成长放在 tickAlways：一直长，没有上限；被定住、被封印的时候也在长。
   tickAlways(f, dt, s){ const k=f.sk; if(!f.alive()) return; if(k.hit){ k.hit.t-=dt; if(k.hit.t<=0) k.hit=null; }
-    k.idle+=dt; if(k.idle<=s.idleStop){ k.g+=dt; f.speed+=s.accel*dt; }
+    k.g+=dt; f.speed+=s.accel*dt;
     f.hp=Math.min(f.maxHp, f.hp+f.maxHp*(s.heal+s.healUp*k.g)*dt);
     // 孟川那种化成雷光从身上穿过去的：等于自己往剑尖上撞
     for(const e of f.enemies()){ const b=e.sk.trail; if(!b || b.t<0.25 || b.x1===undefined || e.c.skill.type!=='thunderDash') continue; const dx=b.x1-b.x0, dy=b.y1-b.y0, u=Math.max(0,Math.min(1,((f.x-b.x0)*dx+(f.y-b.y0)*dy)/(dx*dx+dy*dy||1)));
@@ -38,7 +38,7 @@ registerSkill('soulSword', {
 });
 registerHero({ id:'qinyun', pack:3, color:'#a9d8ec', emblem:'flysword', name:'秦云', src:'飞剑问道',
   size:'小', hp:'中', speed:'中', contact:'低',
-  skill:{type:'soulSword', power:3, gap:0.4, accel:24, heal:0.004, healUp:0.005, rushSpeed:900, idleStop:4},
-  desc:'烟雨飞剑：他的元神就是一把剑，本体直接去戳人。戳多疼看的是双方的相对速度，自己飞得快疼，对面冲过来也疼。速度一直在涨，没有上限；每秒回血也越来越快。4秒没戳到人就先停止成长，戳到了再接着长。',
+  skill:{type:'soulSword', power:3, gap:0.4, accel:24, heal:0.004, healUp:0.005, rushSpeed:900},
+  desc:'烟雨飞剑：他的元神就是一把剑，本体直接去戳人。戳多疼看的是双方的相对速度，自己飞得快疼，对面冲过来也疼。速度一直在涨，没有上限；每秒回血也越来越快。',
   i18n:{name:'Qin Yun', src:'Seeking the Flying Sword Path',
-    desc:'Misty Rain Sword: his soul is a sword, so his body is the weapon. A stab hurts by closing speed: his own speed counts, and so does the enemy charging in. His speed grows with no cap, and he heals faster and faster. 4s without a stab pauses the growth until he stabs again.'} });
+    desc:'Misty Rain Sword: his soul is a sword, so his body is the weapon. A stab hurts by closing speed: his own speed counts, and so does the enemy charging in. His speed grows with no cap, and he heals faster and faster.'} });

@@ -11,7 +11,7 @@ const ROOMS={
   INTRO:5, num:0, live:null, turns:[], step:0, sender:null, lastIn:'', sent:false,
   want:0, hold:new Map(), log:[], z:0,                          // want：等第几拍；hold：先到了的后面几拍；log：收过的拍子，服务器接管时可能要问；z：我的第几次操作
   aim:null, fill:0,                                             // aim：正在给哪一队挑人机（各打各的是 0），null 就是在挑自己的角色
-  ver(){ return '8.'+ONLINE.ver()+'.'+statKey()+'.'+TEAMBAL.ver; },          // 版本和数值不一样的人不会进到同一间房
+  ver(){ return '9.'+ONLINE.ver()+'.'+statKey()+'.'+TEAMBAL.ver; },          // 版本和数值不一样的人不会进到同一间房
   men(){ return this.live.men===undefined ? this.live.ids.length : this.live.men; },      // 前几个是真人，后面的是人机
   no(i){ return this.live.order ? this.live.order[i-1] : i; },                              // 场上第几个真人 → 他在房间里是几号
   teams(){ return Array.isArray(this.live.teams) ? this.live.teams : null; },      // 引擎来问：每个角色在哪一队；各打各的是 null

@@ -25,6 +25,7 @@
   #app{max-width:960px;margin:0 auto;padding:14px;position:relative}
   #topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}
   #topbar .tools{display:flex;gap:6px}
+  .ic{width:17px;height:17px;fill:currentColor;display:block}
   #topbar button{font-size:13px;padding:6px 10px}
   #testpanel, #makerpanel, #roompanel, #setpanel, #sharepanel, #banpanel, #codexpanel, #mappanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:50;align-items:center;justify-content:center}
   #testpanel .box, #makerpanel .box, #roompanel .box, #setpanel .box, #sharepanel .box, #banpanel .box, #codexpanel .box, #mappanel .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:540px;width:92%;max-height:86vh;overflow:auto}
@@ -216,7 +217,7 @@
       <button id="maker" data-zh="自制角色" data-en="Custom heroes"></button>
       <button id="codex" data-zh="百科" data-en="Codex"></button>
       <button id="gear" data-zh="强度测试" data-en="Power test"></button>
-      <button id="settings" title="设置 · Settings" aria-label="设置 · Settings">⚙&#xFE0E;</button>
+      <button id="settings" title="设置 · Settings" aria-label="设置 · Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.0 4.9L10.1 2.0L13.9 2.0L14.0 4.9L15.6 5.6L17.7 3.6L20.4 6.3L18.4 8.4L19.1 10.0L22.0 10.1L22.0 13.9L19.1 14.0L18.4 15.6L20.4 17.7L17.7 20.4L15.6 18.4L14.0 19.1L13.9 22.0L10.1 22.0L10.0 19.1L8.4 18.4L6.3 20.4L3.6 17.7L5.6 15.6L4.9 14.0L2.0 13.9L2.0 10.1L4.9 10.0L5.6 8.4L3.6 6.3L6.3 3.6L8.4 5.6zM12 8.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2z"/></svg></button>
     </div>
   </div>
 
@@ -233,7 +234,7 @@
       <div class="field"><span class="lab" data-zh="声音" data-en="Sound"></span><div class="body">
           <label class="opt"><input type="checkbox" id="setmusic"><span><span class="t" data-zh="背景音乐" data-en="Music"></span><span class="s" data-zh="开着时也会录进视频" data-en="Also recorded into videos when on"></span></span></label>
           <label class="opt"><input type="checkbox" id="setsfx"><span><span class="t" data-zh="打击音效" data-en="Hit sounds"></span><span class="s" data-zh="开着时也会录进视频" data-en="Also recorded into videos when on"></span></span></label>
-          <label class="opt"><input type="checkbox" id="setplayer"><span><span class="t" data-zh="音乐播放器" data-en="Music player"></span><span class="s" data-zh="放自己电脑里的歌，右上角多一个 ♪" data-en="Play your own songs; adds a ♪ button at the top right"></span></span></label>
+          <label class="opt"><input type="checkbox" id="setplayer"><span><span class="t" data-zh="音乐播放器" data-en="Music player"></span><span class="s" data-zh="放自己设备里的歌，按钮在右上角" data-en="Play your own songs; the button is at the top right"></span></span></label>
         </div></div>
       <div class="field"><span class="lab" data-zh="画面" data-en="Effects"></span><div class="body">
           <label class="opt"><input type="checkbox" id="setko"><span><span class="t" data-zh="KO 慢镜头" data-en="KO slow motion"></span><span class="s" data-zh="最后一击放慢并推近" data-en="Slows down and zooms in on the final blow"></span></span></label>
@@ -404,7 +405,7 @@
 <script>
 // 版本号：V年.月.日+字母，同一天再发就换下一个字母，每天从 A 开始。主界面「胜率数据」那行右边显示的就是它。
 // 每个文件都带着版本号加载，浏览器不会拿旧缓存来凑，所以显示哪个版本，跑的就是哪个版本。
-const VERSION='V2026.12.26N';
+const VERSION='V2026.12.26O';
 function tag(src){ document.write('<scr'+'ipt src="'+src+'?v='+VERSION+'"><\/scr'+'ipt>'); }
 document.getElementById('version').textContent=VERSION;
 ['js/emblems.js', 'js/balance.js', 'js/matchup.js', 'js/teambalance.js', 'js/solobalance.js', 'js/aipick.js', 'js/tags.js', 'js/bonds.js', 'js/winrates.js', 'js/bgm.js', 'js/sfx.js', 'js/dmath.js', 'js/online.js', 'js/pinyin.js', 'js/engine.js', 'js/fx.js', 'js/touch.js', 'js/script.js', 'js/custom.js', 'js/mapmaker.js', 'js/direct.js', 'js/rooms.js', 'js/bans.js', 'js/codex.js', 'js/settings.js', 'js/share.js'].forEach(tag);

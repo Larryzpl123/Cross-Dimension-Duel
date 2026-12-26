@@ -24,8 +24,8 @@
   g('setclose').onclick=shut; p.addEventListener('pointerdown', e=>{ if(e.target===p) shut(); });
   addEventListener('keydown', e=>{ if(p.style.display!=='flex') return; if(e.key==='Escape') shut(); e.stopImmediatePropagation(); }, true);
   window.SETTINGS={ sync, hold, release };
-  // 音乐播放器是可选模块（js/player.js）：打开才加载，平时不占任何东西
-  const PKEY='ctdz_player', want=()=>{ try{ return localStorage.getItem(PKEY)==='1'; }catch(e){ return false; } }, box=g('setplayer');
+  // 音乐播放器是可选模块（js/player.js）：默认开着，关掉就不加载
+  const PKEY='ctdz_player', want=()=>{ try{ return localStorage.getItem(PKEY)!=='0'; }catch(e){ return true; } }, box=g('setplayer');
   const load=()=>{ if(window.PLAYER){ PLAYER.enable(box.checked); return; } if(!box.checked) return; const s=document.createElement('script'); s.src='js/player.js?v='+VERSION; s.onload=()=>{ if(!box.checked) PLAYER.enable(false); }; s.onerror=()=>{ box.checked=false; }; document.head.appendChild(s); };
   box.checked=want(); box.onchange=()=>{ save(PKEY, box.checked?'1':'0'); load(); }; if(document.readyState==='complete') load(); else addEventListener('load', load);
 })();
