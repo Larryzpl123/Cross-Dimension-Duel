@@ -86,7 +86,9 @@
   /* ---------- 界面 ---------- */
   const css=el('style',{textContent:`
   #plpanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:55;align-items:center;justify-content:center}
-  #plpanel .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;width:min(440px,94vw);max-height:92vh;box-sizing:border-box;display:flex;flex-direction:column;overflow:auto} #plpanel .box.wide{width:min(860px,94vw)}
+  #plpanel .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;width:min(440px,94vw);max-height:92vh;box-sizing:border-box;display:flex;flex-direction:column;overflow:auto;position:relative} #plpanel .box.wide{width:min(860px,94vw)}
+  #plpanel .x{position:absolute;top:18px;right:14px;width:35px;height:35px;padding:0;border:none;background:none;color:var(--dim);display:flex;align-items:center;justify-content:center;border-radius:8px} #plpanel .x:hover{background:var(--panel2);color:var(--txt)} #plpanel .x svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+  #plpanel .box:not(.wide) .x{top:7px;right:7px}
   #plpanel .cols{display:flex;gap:24px;min-height:0} #plpanel .left{flex:1 1 0;min-width:0;text-align:center} #plpanel .right{flex:1 1 0;min-width:0;flex-direction:column;height:min(430px,66vh)}
   #plpanel .row{display:flex;align-items:center;justify-content:center;gap:8px} #plpanel .row.wrap{flex-wrap:wrap} #plpanel .lab{font-size:11px;letter-spacing:.14em;color:var(--dim);margin:0 0 8px}
   #plpanel .dim{font-size:12px;color:var(--dim);line-height:1.5} #plpanel .dim:empty{display:none} #plpanel .warn{color:var(--gold);margin-top:3px}
@@ -96,12 +98,12 @@
   #plpanel .plctl{padding:9px 18px;display:inline-flex} #plpanel .plctl svg{width:19px;height:19px;fill:currentColor;display:block}
   #plpanel .modes button{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap}
   #plpanel label.film{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--dim);cursor:pointer;white-space:nowrap} #plpanel label.film small{font-size:11.5px;opacity:.85} #plpanel label.film input{margin:0;accent-color:var(--accent)}
-  #plpanel input[type=search]{width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--txt)}
+  #plpanel input[type=search]{width:calc(100% - 36px);box-sizing:border-box;font:inherit;font-size:13px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--txt)}
   #plpanel .songs{overflow-y:auto;min-height:0;flex:1;margin-top:6px}
   #plpanel .songs button{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:none;border:none;border-radius:6px;padding:7px 8px;font-size:13px} #plpanel .songs button:hover{background:var(--panel2)} #plpanel .songs button.on{color:var(--accent);font-weight:700} #plpanel .songs button.bad span{opacity:.5;text-decoration:line-through}
   #plpanel .songs span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #plpanel .songs small{flex:0 1 auto;max-width:40%;font-size:11px;font-weight:400;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   @media (pointer:coarse){ #plpanel .songs button{padding:11px 8px} #plpanel .keys{display:none} #plpanel input[type=search]{font-size:16px} }
-  @media (max-width:640px){ #plpanel .cols{flex:none;flex-direction:column;gap:14px} #plpanel .left,#plpanel .right{flex:none} #plpanel .right{height:auto} #plpanel .songs{max-height:26vh} #plpanel .box{padding:14px} }`});
+  @media (max-width:640px){ #plpanel .cols{flex:none;flex-direction:column;gap:14px} #plpanel .left,#plpanel .right{flex:none} #plpanel .right{height:auto} #plpanel input[type=search]{width:100%} #plpanel .x{top:7px;right:7px} #plpanel .songs{max-height:26vh} #plpanel .box{padding:14px} }`});
   const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>', ICON={prev:'M3 5h2.6v14H3zM13.2 5v14L6 12zM21 5v14l-7.2-7z', next:'M18.4 5H21v14h-2.6zM10.8 5v14l7.2-7zM3 5v14l7.2-7z', play:'M7 4.5v15l12-7.5z', pause:'M6.5 5h3.8v14H6.5zM13.7 5h3.8v14h-3.8z'};
   const open=el('button',{id:'player',innerHTML:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3v12.6a3.6 3.6 0 1 1-2-3.2V7.6L10 9.4v8.7a3.6 3.6 0 1 1-2-3.2V5.4z"/></svg>'}), panel=el('div',{id:'plpanel'}), box=el('div',{className:'box'}), dirIn=el('input',{type:'file',multiple:true,hidden:true,webkitdirectory:true}), fileIn=el('input',{type:'file',multiple:true,hidden:true,accept:'audio/*,video/mp4,.mp3,.mp4,.m4a,.aac,.wav,.ogg,.opus,.flac'}); dirIn.setAttribute('webkitdirectory','');
   for(const i of [dirIn,fileIn]) i.onchange=()=>{ if(i.files.length) fromFiles(i.files); i.value=''; };
@@ -112,6 +114,7 @@
     U.vol=el('input',{type:'range',min:0,max:100,value:Math.round(set.vol*100),ariaLabel:T('音量','Volume'),on:{input:()=>{ set.vol=U.vol.value/100; applyVol(); },change:()=>{ keepSet(); U.vol.blur(); }}});
     U.find=el('input',{type:'search',value:q,placeholder:T('搜索歌名，回车放第一首','Search songs, Enter plays the first'),oninput:()=>{ q=U.find.value; list(); }});
     const gap=(n,...k)=>el('div',{style:'margin-top:'+n+'px'},...k), row=(n,c,...k)=>el('div',{className:'row '+c,style:'margin-top:'+n+'px'},...k);
+    const x=b('close',{className:'x',title:T('关闭','Close'),onclick:shut}); x.setAttribute('aria-label',x.title); x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
     box.replaceChildren(el('div',{className:'cols'},
       el('div',{className:'left'}, el('div',{className:'lab',textContent:T('音乐','MUSIC')}), el('div',{className:'dim',textContent:T('放你自己设备上的歌，不会上传。','Your own songs, played from this device. Nothing is uploaded.')}),
         row(10,'wrap', phone?null:b('dir',{className:'hot',textContent:T('选文件夹','Choose a folder'),onclick:pickDir}), b('files',{className:phone?'hot':'',textContent:T('选歌','Choose songs'),onclick:()=>fileIn.click()}), b('allow',{textContent:'',onclick:allow}), b('game',{textContent:'',onclick:()=>set.mine ? game() : toggle()})),
@@ -122,8 +125,7 @@
           U.mode=row(13,'modes',...[['one','单曲循环','Repeat one'],['order','顺序','In order'],['shuffle','随机','Shuffle']].map(([v,z,e])=>{ const n=el('button',{textContent:T(z,e),onclick:()=>{ set.mode=v; au.loop=v==='one'||songs.length===1; keepSet(); draw(); }}); n.dataset.v=v; return n; })),
           phoneVol ? null : row(13,'',el('span',{className:'dim',textContent:T('音量','Volume')}),U.vol),
           phoneVol ? null : gap(12,el('label',{className:'film'},el('input',{type:'checkbox',checked:set.film,onchange:e=>{ set.film=e.target.checked; keepSet(); yieldBgm(); }}),el('span',{},T('录进视频','Record into videos'),el('small',{textContent:T('（不勾就配游戏自带的音乐）',' (off: videos use the game music)')})))))),
-      U.right=el('div',{className:'right'}, U.find, U.list=el('div',{className:'songs'}))),
-      row(16,'',b('close',{textContent:T('关闭','Close'),onclick:shut}))); }
+      U.right=el('div',{className:'right'}, U.find, U.list=el('div',{className:'songs'}))), x); }
   function list(){ const f=found(), n=f.slice(0,SHOW).map(i=>{ const s=songs[i], d=s.path.split('/').slice(s.file && folder ? 1 : 0,-1).join(' / '), b=el('button',{className:(i===cur?'on':'')+(s.bad?' bad':''),onclick:()=>{ dir=1; note=''; play(go(i)); }},el('span',{textContent:s.name})); if(d && d!==folder) b.append(el('small',{textContent:d})); return b; });
     if(f.length>SHOW) n.push(el('div',{className:'dim',textContent:T('还有 '+(f.length-SHOW)+' 首，用搜索找',(f.length-SHOW)+' more: use the search')})); if(!f.length) n.push(el('div',{className:'dim',textContent:T('没有找到','Nothing found')})); const y=U.list.scrollTop; U.list.replaceChildren(...n); U.list.scrollTop=y; }
   function tick(){ if(panel.style.display!=='flex' || drag) return; const d=url && au.duration>0 && Number.isFinite(au.duration) ? au.duration : 0; U.seek.disabled=!d; U.seek.max=d||1; U.seek.value=startAt||au.currentTime||0; U.at.textContent=clock(startAt||au.currentTime); U.end.textContent=d?clock(d):'-:--'; }

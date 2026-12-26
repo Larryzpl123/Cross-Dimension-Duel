@@ -405,7 +405,7 @@
 <script>
 // 版本号：V年.月.日+字母，同一天再发就换下一个字母，每天从 A 开始。主界面「胜率数据」那行右边显示的就是它。
 // 每个文件都带着版本号加载，浏览器不会拿旧缓存来凑，所以显示哪个版本，跑的就是哪个版本。
-const VERSION='V2026.12.26O';
+const VERSION='V2026.12.26P';
 function tag(src){ document.write('<scr'+'ipt src="'+src+'?v='+VERSION+'"><\/scr'+'ipt>'); }
 document.getElementById('version').textContent=VERSION;
 ['js/emblems.js', 'js/balance.js', 'js/matchup.js', 'js/teambalance.js', 'js/solobalance.js', 'js/aipick.js', 'js/tags.js', 'js/bonds.js', 'js/winrates.js', 'js/bgm.js', 'js/sfx.js', 'js/dmath.js', 'js/online.js', 'js/pinyin.js', 'js/engine.js', 'js/fx.js', 'js/touch.js', 'js/script.js', 'js/custom.js', 'js/mapmaker.js', 'js/direct.js', 'js/rooms.js', 'js/bans.js', 'js/codex.js', 'js/settings.js', 'js/share.js'].forEach(tag);
